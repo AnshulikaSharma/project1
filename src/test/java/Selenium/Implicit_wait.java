@@ -1,0 +1,23 @@
+package Selenium;
+
+import java.time.Duration;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+public class Implicit_wait {
+
+	public static void main(String[] args) {
+		// TODO Auto-generated method stub
+WebDriver driver=new ChromeDriver();
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(6));
+	driver.manage().window().maximize();
+	driver.get("https://www.amazon.in/");
+	driver.findElement(By.xpath("//input[@placeholder='Search Amazon.in']")).sendKeys("Baby Toy");
+	driver.findElement(By.xpath("//input[@id='nav-search-submit-button']")).click();
+	
+	
+	}
+
+}
